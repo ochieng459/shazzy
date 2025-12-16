@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import AdminCategoryCard from "../components/AdminCategoryCard";
 import AddProductForm from "./AddProductForm";
 import { supabase } from "../supabaseClient";
-import "./adminhome.css"
+import "./adminhome.css";
 
 export default function AdminHome() {
   const [offers, setOffers] = useState([]);
@@ -47,29 +47,33 @@ export default function AdminHome() {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Admin Dashboard</h1>
+    <div className="admin-home-container">
+      <header className="admin-home-header">
+        <h1>Admin Dashboard</h1>
+      </header>
 
-      <AdminCategoryCard
-        title="Offers"
-        items={offers}
-        onAdd={() => setOpenForm("offers")}
-        onRefresh={refreshAll}
-      />
+      <main className="admin-home-main">
+        <AdminCategoryCard
+          title="Offers"
+          items={offers}
+          onAdd={() => setOpenForm("offers")}
+          onRefresh={refreshAll}
+        />
 
-      <AdminCategoryCard
-        title="Retail"
-        items={retailProducts}
-        onAdd={() => setOpenForm("retail")}
-        onRefresh={refreshAll}
-      />
+        <AdminCategoryCard
+          title="Retail"
+          items={retailProducts}
+          onAdd={() => setOpenForm("retail")}
+          onRefresh={refreshAll}
+        />
 
-      <AdminCategoryCard
-        title="Wholesale"
-        items={wholesaleProducts}
-        onAdd={() => setOpenForm("wholesale")}
-        onRefresh={refreshAll}
-      />
+        <AdminCategoryCard
+          title="Wholesale"
+          items={wholesaleProducts}
+          onAdd={() => setOpenForm("wholesale")}
+          onRefresh={refreshAll}
+        />
+      </main>
 
       {openForm && (
         <AddProductForm
