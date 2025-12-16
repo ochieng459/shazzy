@@ -1,0 +1,105 @@
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 10px;
+}
+
+/* Modal Container */
+.modal-container {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Inputs & Textarea */
+.modal-input,
+.modal-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.modal-input:focus,
+.modal-textarea:focus {
+  border-color: #6d28d9;
+  box-shadow: 0 0 5px rgba(109,40,217,0.5);
+}
+
+.modal-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Button Row */
+.modal-button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Buttons */
+.modal-save-btn {
+  background-color: #6d28d9;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-save-btn:hover {
+  background-color: #5b21b6;
+}
+
+.modal-cancel-btn {
+  background-color: #ccc;
+  color: #333;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-cancel-btn:hover {
+  background-color: #999;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .modal-container {
+    padding: 20px;
+  }
+
+  .modal-input,
+  .modal-textarea {
+    font-size: 0.95rem;
+  }
+
+  .modal-save-btn,
+  .modal-cancel-btn {
+    padding: 6px 12px;
+  }
+}
